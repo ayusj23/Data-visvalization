@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Cancer Data Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+
+<style>
+    body{
+        font-family:Arial,sans-serif;
+        background:#f4f4f4;
+        padding:20px;
+    }
+
+    .container{
+        max-width:1000px;
+        margin:auto;
+    }
+
+    .cards{
+        display:flex;
+        gap:20px;
+        margin-bottom:20px;
+    }
+
+    .card{
+        flex:1;
+        background:white;
+        padding:20px;
+        text-align:center;
+        border-radius:10px;
+        box-shadow:0 2px 5px rgba(0,0,0,.1);
+    }
+
+    .card h2{
+        color:#e63946;
+    }
+
+    .chart-box{
+        background:white;
+        padding:20px;
+        border-radius:10px;
+        margin-bottom:20px;
+    }
+
+    table{
+        width:100%;
+        background:white;
+        border-collapse:collapse;
+    }
+
+    th,td{
+        border:1px solid #ddd;
+        padding:10px;
+        text-align:center;
+    }
+
+    button{
+        margin-top:20px;
+        padding:10px 20px;
+        background:#457b9d;
+        color:white;
+        border:none;
+        border-radius:5px;
+        cursor:pointer;
+    }
+</style>
+
+
+</head>
+
+<body>
+
+<div class="container">
+
+
+<h1>🎗 Cancer Statistics Dashboard</h1>
+
+<div class="cards">
+
+    <div class="card">
+        <h3>Total Cases</h3>
+        <h2 id="cases"></h2>
+    </div>
+
+    <div class="card">
+        <h3>Recovered</h3>
+        <h2 id="recovered"></h2>
+    </div>
+
+    <div class="card">
+        <h3>Deaths</h3>
+        <h2 id="deaths"></h2>
+    </div>
+
+</div>
+
+<div class="chart-box">
+    <canvas id="cancerChart"></canvas>
+</div>
+
+<h2>Statistics Report</h2>
+
+<table>
+    <thead>
+        <tr>
+            <th>Cancer Type</th>
+            <th>Cases</th>
+        </tr>
+    </thead>
+    <tbody id="tableData"></tbody>
+</table>
+
+<button onclick="exportData()">
+    Export Data
+</button>
+
+
+</div>
+
+<script>
+
+const cancerData = [
+    {type:"Breast Cancer", cases:1200},
+    {type:"Lung Cancer", cases:950},
+    {type:"Prostate Cancer", cases:800},
+    {type:"Colon Cancer", cases:650},
+    {type:"Skin Cancer", cases:500}
+];
+
+let totalCases = 4100;
+let recovered = 3000;
+let deaths = 700;
+
+document.getElementById("cases").innerText =
+totalCases;
+
+document.getElementById("recovered").innerText =
+recovered;
+
+document.getElementById("deaths").innerText =
+deaths;
+
+const tbody =
+document.getElementById("tableData");
+
+cancerData.forEach(item=>{
+    tbody.innerHTML += `
+    <tr>
+        <td>${item.type}</td>
+        <td>${item.cases}</td>
+    </tr>`;
+});
+
+new Chart(
+document.getElementById("cancerChart"),
+{
+type:"bar",
+data:{
+labels:cancerData.map(x=>x.type),
+datasets:[{
+label:"Cancer Cases",
+data:cancerData.map(x=>x.cases),
+backgroundColor:[
+"#e63946",
+"#f4a261",
+"#2a9d8f",
+"#457b9d",
+"#8d99ae"
+]
+}]
+}
+}
+);
+
+function exportData(){
+
+const dataStr =
+JSON.stringify(cancerData,null,2);
+
+const blob =
+new Blob([dataStr],
+{type:"application/json"});
+
+const link =
+document.createElement("a");
+
+link.href =
+URL.createObjectURL(blob);
+
+link.download =
+"cancer_report.json";
+
+link.click();
+}
+
+</script>
+
+</body>
+</html>
